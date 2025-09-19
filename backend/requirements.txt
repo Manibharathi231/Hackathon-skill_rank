@@ -1,0 +1,10 @@
+fastapi
+uvicorn[standard]
+sqlalchemy
+requests
+pypdf
+transformers
+torch
+accelerate
+bitsandbytes
+python-multipart

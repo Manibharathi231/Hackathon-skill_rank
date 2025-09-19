@@ -1,0 +1,21 @@
+version: '3.8'
+
+services:
+  backend:
+    build:
+      context: ./backend
+    env_file:
+      - ./backend/.env
+    # This port mapping is useful for direct API testing if needed
+    ports:
+      - "8000:8000"
+
+  frontend:
+    build:
+      context: ./frontend
+    ports:
+      # This is the port you will access in your browser
+      - "8080:80"
+    # This ensures the backend is started before the frontend
+    depends_on:
+      - backend
